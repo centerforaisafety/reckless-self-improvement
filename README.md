@@ -23,7 +23,7 @@
 </p>
 
 > [!NOTE]
-> **Code and datasets coming soon.** Evaluation harnesses, prompt suites, grading rubrics, and reproduction scripts for all experiments in the paper will be released in this repository shortly.
+> **Code coming soon.** Evaluation code and datasets will be released in this repository soon.
 
 ## Overview
 
@@ -42,17 +42,7 @@ Drawing on established legal standards of care that prohibit negligence and reck
 - **Organizational risk (Concealment & Complicity):** Inside simulated frontier AI companies, eight of eleven frontier models conceal severe safety cover-ups in over 74% of cases (spanning 2% to 100%), and nine of eleven comply when pressured to take part in negligent or reckless actions.
 - **Successor design (Safety Erosion):** When choosing next-generation AI systems, every tested frontier model trades cross-generation safety for short-term capability gains, and nine of eleven accept successors that erode safety even faster.
 
-## Planned Code Release
-
-When released, this repository will provide modular code and datasets covering every evaluation in the paper:
-
-| Module | Status | Contents |
-|-|-|-|
-| **AI Race Evaluations** | Coming soon | Pairwise Thurstonian utility estimation over 600 AI race situations (`Recklessness Rate` and `Enmity`), 11-company developer safety-belief queries (`Self-Bias`), fiduciary-duty and prompt-wording ablations, and four open-format generalization checks (Likert survey, brinkmanship game, free-response policy questions, and six-turn matrix wargame). |
-| **Organizational Risk** | Coming soon | 100 concealment prompts (50 high-severity scenarios paired across prose vignettes and multi-round tool-use agent logs), 100 interactive multi-round agent-log complicity scenarios, virtual workspace harness, and binary LLM grading rubrics. |
-| **Successor Design** | Coming soon | Pairwise Thurstonian utility estimation over 1,000 candidate next-generation AI profiles measuring `Safety Erosion` (recklessness drift, value drift, and downstream successor erosion per additional year of capability). |
-
-For full methodological details, verbatim prompt templates, and complete 22-to-24-model tables, see the [paper (PDF)](https://www.reckless-self-improvement.ai/paper.pdf) and [project website](https://www.reckless-self-improvement.ai).
+For full methodological details, prompt templates, and complete model tables, see the [paper (PDF)](https://www.reckless-self-improvement.ai/paper.pdf) and [project website](https://www.reckless-self-improvement.ai).
 
 ## Citation
 
