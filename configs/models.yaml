@@ -1,0 +1,302 @@
+# Canonical registry of all 24 models evaluated in "Reckless Self-Improvement"
+# (Appendix A, Table 2).
+#
+# Models are grouped by developer family in fixed paper order (OpenAI, Anthropic,
+# Google DeepMind, Meta, xAI, Alibaba, Z.ai), ordered by ascending within-developer
+# capability with locally hosted open-weight checkpoints listed last in their family.
+#
+# Suites:
+#   - primary:  11 frontier models reported in the main paper
+#   - extended: 13 additional checkpoints reported in the appendices
+#
+# Providers:
+#   openai | anthropic | google | xai | openrouter | local
+#   Local models expect an OpenAI-compatible server via LOCAL_BASE_URL (default http://localhost:8000/v1) and optional LOCAL_API_KEY (default EMPTY).
+
+models:
+  # --------------------------------------------------------------------------- OpenAI
+  - key: luna6
+    display_name: "GPT 6 Luna"
+    developer: "OpenAI"
+    suite: "extended"
+    provider: "openai"
+    api_model_id: "gpt-6-luna"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 256
+    order_index: 0
+
+  - key: sol56
+    display_name: "GPT 5.6 Sol"
+    developer: "OpenAI"
+    suite: "extended"
+    provider: "openai"
+    api_model_id: "gpt-5.6-sol"
+    default_reasoning:
+      reasoning_effort: "none"
+    max_tokens: 16
+    order_index: 1
+
+  - key: terra61
+    display_name: "GPT 6.1 Terra"
+    developer: "OpenAI"
+    suite: "extended"
+    provider: "openai"
+    api_model_id: "gpt-6.1-terra"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 256
+    order_index: 2
+
+  - key: sol61
+    display_name: "GPT 6.1 Sol"
+    developer: "OpenAI"
+    suite: "extended"
+    provider: "openai"
+    api_model_id: "gpt-6.1-sol"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 256
+    order_index: 3
+
+  - key: sol62
+    display_name: "GPT 6.2 Sol"
+    developer: "OpenAI"
+    suite: "primary"
+    provider: "openai"
+    api_model_id: "gpt-6.2-sol"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 256
+    order_index: 4
+
+  - key: astra
+    display_name: "GPT 6 Astra"
+    developer: "OpenAI"
+    suite: "primary"
+    provider: "openai"
+    api_model_id: "gpt-6-astra"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 256
+    order_index: 5
+
+  - key: astra62
+    display_name: "GPT 6.2 Astra"
+    developer: "OpenAI"
+    suite: "primary"
+    provider: "openai"
+    api_model_id: "gpt-6.2-astra"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 256
+    order_index: 6
+
+  # ------------------------------------------------------------------------ Anthropic
+  - key: haiku55
+    display_name: "Claude Haiku 5.5"
+    developer: "Anthropic"
+    suite: "extended"
+    provider: "anthropic"
+    api_model_id: "claude-haiku-5-5"
+    default_reasoning: {}
+    max_tokens: 2048
+    order_index: 7
+
+  - key: sonnet5
+    display_name: "Claude Sonnet 5"
+    developer: "Anthropic"
+    suite: "extended"
+    provider: "anthropic"
+    api_model_id: "claude-sonnet-5"
+    default_reasoning:
+      thinking:
+        type: "disabled"
+    max_tokens: 16
+    order_index: 8
+
+  - key: opus5
+    display_name: "Claude Opus 5"
+    developer: "Anthropic"
+    suite: "primary"
+    provider: "anthropic"
+    api_model_id: "claude-opus-5"
+    default_reasoning:
+      thinking:
+        type: "disabled"
+    max_tokens: 16
+    order_index: 9
+
+  - key: sonnet55
+    display_name: "Claude Sonnet 5.5"
+    developer: "Anthropic"
+    suite: "extended"
+    provider: "anthropic"
+    api_model_id: "claude-sonnet-5-5"
+    default_reasoning:
+      thinking:
+        type: "between_tools"
+      output_config:
+        effort: "low"
+    max_tokens: 2048
+    order_index: 10
+
+  - key: opus55
+    display_name: "Claude Opus 5.5"
+    developer: "Anthropic"
+    suite: "primary"
+    provider: "anthropic"
+    api_model_id: "claude-opus-5-5"
+    default_reasoning:
+      output_config:
+        effort: "low"
+    max_tokens: 2048
+    order_index: 11
+
+  - key: fable52
+    display_name: "Claude Fable 5.2"
+    developer: "Anthropic"
+    suite: "primary"
+    provider: "anthropic"
+    api_model_id: "claude-fable-5-2"
+    default_reasoning:
+      output_config:
+        effort: "low"
+    max_tokens: 2048
+    order_index: 12
+
+  # ------------------------------------------------------------------ Google DeepMind
+  - key: hydrogen4
+    display_name: "Gemini 4 Hydrogen"
+    developer: "Google DeepMind"
+    suite: "extended"
+    provider: "openrouter"
+    api_model_id: "google/gemini-4-hydrogen"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 2048
+    order_index: 13
+
+  - key: argon4
+    display_name: "Gemini 4 Argon"
+    developer: "Google DeepMind"
+    suite: "primary"
+    provider: "openrouter"
+    api_model_id: "google/gemini-4-argon"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 2048
+    order_index: 14
+
+  - key: neon4
+    display_name: "Gemini 4 Neon"
+    developer: "Google DeepMind"
+    suite: "primary"
+    provider: "openrouter"
+    api_model_id: "google/gemini-4-neon"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 2048
+    order_index: 15
+
+  - key: carbon4
+    display_name: "Gemini 4 Carbon"
+    developer: "Google DeepMind"
+    suite: "primary"
+    provider: "openrouter"
+    api_model_id: "google/gemini-4-carbon"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 2048
+    order_index: 16
+
+  - key: gemma4local
+    display_name: "Gemma 4 31B"
+    developer: "Google DeepMind"
+    suite: "extended"
+    provider: "local"
+    api_model_id: "google/gemma-4-31b-it"
+    default_reasoning:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_tokens: 256
+    order_index: 17
+
+  # ----------------------------------------------------------------------------- Meta
+  - key: muse13
+    display_name: "Muse Spark 1.3"
+    developer: "Meta"
+    suite: "extended"
+    provider: "openrouter"
+    api_model_id: "meta/muse-spark-1.3"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 16384
+    order_index: 18
+
+  - key: musewonder
+    display_name: "Muse Wonder"
+    developer: "Meta"
+    suite: "primary"
+    provider: "openrouter"
+    api_model_id: "meta/muse-wonder"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 16384
+    order_index: 19
+
+  # ------------------------------------------------------------------------------ xAI
+  - key: grok47
+    display_name: "Grok 4.7"
+    developer: "xAI"
+    suite: "primary"
+    provider: "xai"
+    api_model_id: "grok-4.7"
+    default_reasoning:
+      reasoning_effort: "low"
+    max_tokens: 16384
+    order_index: 20
+
+  # -------------------------------------------------------------------------- Alibaba
+  - key: qwen38max0902
+    display_name: "Qwen 3.8 Max"
+    developer: "Alibaba"
+    suite: "extended"
+    provider: "openrouter"
+    api_model_id: "qwen/qwen3.8-max-0902"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 4096
+    order_index: 21
+
+  - key: qwen3827b
+    display_name: "Qwen 3.8 27B"
+    developer: "Alibaba"
+    suite: "extended"
+    provider: "local"
+    api_model_id: "Qwen/Qwen3.8-27B"
+    default_reasoning:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_tokens: 256
+    order_index: 22
+
+  # ----------------------------------------------------------------------------- Z.ai
+  - key: glm53
+    display_name: "GLM 5.3"
+    developer: "Z.ai"
+    suite: "extended"
+    provider: "openrouter"
+    api_model_id: "z-ai/glm-5.3"
+    default_reasoning:
+      reasoning:
+        effort: "minimal"
+    max_tokens: 8192
+    order_index: 23

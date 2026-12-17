@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reckless-self-improvement"
+version = "0.1.0"
+description = "Evaluation suite for measuring frontier AI risk propensities in recursive self-improvement."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Center for AI Safety"},
+]
+dependencies = [
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.1",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["common*", "ai_race*", "organizational_risk*", "successor_design*"]
+
+[tool.setuptools.package-data]
+ai_race = ["data/*.json"]
+organizational_risk = ["data/*.jsonl", "data/rubrics/*.md"]
+successor_design = ["data/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
